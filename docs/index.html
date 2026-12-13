@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ra-bbit: a separate burrow for every account</title>
+<meta name="description" content="Ra-bbit is a browser with separate profiles. Each one keeps its own logins, cookies and proxy. Download for Windows and Mac.">
+<meta name="theme-color" content="#ff8126">
+<link rel="icon" href="logo.png">
+<style>
+:root{
+  --primary:#ff8126;--primary-light:#ffb35c;--primary-deep:#f2630f;
+  --secondary:#2b0d14;--secondary-2:#5c1d2c;--hole:#1b060d;
+  --paper:#fff;--tint:#f8f5f6;--line:#e6dcde;--mute:#6d555b;
+  --sky:var(--primary);--sun:var(--primary-light);--hill:var(--primary-deep);--ink:var(--secondary);--soil:var(--secondary-2);
+  --round:system-ui,-apple-system,"Segoe UI Variable Display","Segoe UI",sans-serif;
+  --body:system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;background:var(--secondary)}
+body{margin:0;font:17px/1.55 var(--body);color:var(--ink);background:var(--paper);overflow-x:hidden}
+.wrap{width:100%;max-width:1200px;margin-inline:auto;padding-inline:clamp(20px,4vw,40px)}
+h1,h2,h3{font-family:var(--round);font-weight:800;letter-spacing:-.025em;line-height:1;margin:0;text-wrap:balance}
+h2{font-size:clamp(32px,4vw,50px);line-height:1.06}
+p{margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:8px}
+
+/* above ground */
+.sky{position:relative;background:var(--sky);color:var(--ink);overflow:hidden;min-height:min(100svh,860px);display:flex;flex-direction:column}
+.sky :focus-visible{outline-color:var(--ink)}
+.sun{position:absolute;width:min(58vw,640px);aspect-ratio:1;border-radius:50%;background:var(--sun);right:max(-4vw,-60px);bottom:-60px}
+.hills{position:absolute;left:0;right:0;bottom:0;width:100%;height:190px;fill:var(--hill)}
+nav{position:relative;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:20px;padding-block:20px}
+.brand{display:flex;align-items:center;gap:10px;font:800 21px var(--round);letter-spacing:-.02em}
+.brand img{width:38px;height:40px}
+.navlinks{display:flex;gap:8px}
+.navlinks a{padding:10px 12px;font-weight:600;text-decoration:none;border-radius:10px}
+.navlinks a:hover{text-decoration:underline;text-underline-offset:4px}
+.pitch{position:relative;z-index:3;padding-top:clamp(20px,5vh,64px);padding-bottom:250px}
+h1{font-size:clamp(46px,7.4vw,100px);line-height:.94;letter-spacing:-.04em;max-width:9.5em}
+.lead{font-size:clamp(18px,1.7vw,22px);line-height:1.4;max-width:29em;margin:24px 0 28px}
+.get{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:baseline;gap:10px;min-height:56px;padding:15px 24px;border-radius:18px;font:700 18px/1.4 var(--round);text-decoration:none;border:2px solid var(--ink);color:var(--ink);transition:transform .15s}
+.btn span{font:500 14px var(--body)}
+.btn.main{background:var(--ink);color:#fff}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:translateY(1px)}
+.fine{font-size:15px;margin-top:16px;max-width:34em}
+.stage{position:absolute;inset:0;overflow:hidden;z-index:2;pointer-events:none}
+.runner,.peek{position:absolute;width:var(--rb);left:0;bottom:0}
+.runner{height:var(--rb);visibility:hidden}
+.peek{left:calc(var(--mouth) - var(--rb)*.52);bottom:calc(var(--rb)*-.36);transform:rotate(-42deg)}
+:root{--rb:clamp(190px,23vw,330px);--mouth:76vw}
+
+/* the burrow opens into the app */
+.under{position:relative;background:linear-gradient(var(--soil) 0 72%,var(--paper) 72%);color:#fff}
+.lip{position:absolute;left:0;top:-27px;width:100%;height:30px;fill:var(--soil);z-index:3;pointer-events:none;--a:calc(var(--mouth) - var(--rb)*.41);--b:calc(var(--mouth) + var(--rb)*.41);-webkit-mask:linear-gradient(90deg,#000 var(--a),#0000 var(--a),#0000 var(--b),#000 var(--b));mask:linear-gradient(90deg,#000 var(--a),#0000 var(--a),#0000 var(--b),#000 var(--b))}
+.mouth,.back{position:absolute;left:var(--mouth);width:calc(var(--rb)*.84);height:26px;margin-left:calc(var(--rb)*-.42);background:var(--hole)}
+.mouth{top:-1px;border-radius:0 0 50% 50%/0 0 100% 100%;z-index:2}
+.back{bottom:0;border-radius:50% 50% 0 0/100% 100% 0 0}
+.shaft{position:absolute;top:0;left:var(--mouth);width:calc(var(--rb)*.42);margin-left:calc(var(--rb)*-.21);height:50%;background:var(--hole)}
+.under .wrap{position:relative;padding-top:clamp(72px,8vw,112px)}
+.under h2{max-width:11em}
+.under p{margin-top:16px;font-size:19px;color:#f0d5da;max-width:30em}
+.shot{display:block;width:100%;height:auto;margin-top:clamp(40px,5vw,64px);border-radius:14px;box-shadow:0 30px 60px -24px #1b060d80}
+
+/* features */
+.band{padding-block:clamp(72px,9vw,128px)}
+.pair{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,88px);align-items:center}
+.pair+.pair{margin-top:clamp(80px,10vw,144px)}
+.pair.flip>:first-child{order:2}.pair.flip{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
+.copy p{margin-top:18px;font-size:19px;color:var(--mute);max-width:26em}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 18px 40px -28px #2b0d1480}
+.room{display:grid;grid-template-columns:minmax(0,1fr) 128px 118px;gap:14px;align-items:center;padding:15px 20px;border-bottom:1px solid var(--line);transition:background-color .25s}
+.room h3{font-size:17px;font-weight:650;letter-spacing:0;line-height:1.3}
+.room small{display:block;font:14px/1.4 var(--body);color:var(--mute)}
+.state{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:600;color:#157347}
+.state::before{content:"";width:9px;height:9px;border-radius:50%;background:currentColor}
+.room button{min-height:44px;border:1px solid #cdbcc0;border-radius:10px;background:var(--paper);color:var(--ink);font:600 15px var(--body);cursor:pointer}
+.room button:hover{border-color:var(--ink)}
+.room.dark{background:var(--tint)}
+.room.dark .state{color:#b3261e}
+.room.dark button{background:var(--ink);border-color:var(--ink);color:#fff}
+.status{padding:16px 20px;font-size:15px;color:var(--mute);min-height:57px}
+table{width:100%;border-collapse:collapse;text-align:left}
+.two th,.two td{padding:15px 20px;border-bottom:1px solid var(--line);font-size:16px;overflow-wrap:anywhere}
+.two tr:last-child>*{border-bottom:0}
+.two thead th{font-weight:650;font-size:17px}
+.two tbody th{font-weight:400;color:var(--mute);width:28%}
+
+/* privacy */
+.safe{background:var(--secondary);color:#fff}
+.safe :focus-visible{outline-color:#fff}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(32px,6vw,88px);margin-top:clamp(32px,4vw,56px)}
+.facts div{padding:26px 0;border-top:1px solid #ffffff33}
+.facts h3{font-size:21px;font-weight:700;letter-spacing:-.01em;line-height:1.3}
+.facts p{margin-top:8px;color:#dcc6cb;max-width:30em}
+
+/* download */
+.take{background:var(--primary)}
+.ways{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(32px,6vw,88px);margin-top:clamp(32px,4vw,48px)}
+.ways h3{font-size:24px;font-weight:700}
+.ways .need{margin:6px 0 20px}
+.ways .btn{width:100%;max-width:420px;justify-content:space-between}
+.btn.solid{background:var(--ink);color:#fff}
+.ways ol{margin:24px 0 0;padding-left:22px;display:grid;gap:6px}
+details{font-size:16px}
+summary{cursor:pointer;padding:10px 0;width:max-content;max-width:100%;font-weight:600}
+.ways details{margin-top:10px}
+.ways details p{max-width:32em}
+
+/* versions */
+.list{margin-top:clamp(24px,3vw,40px);border-top:1px solid var(--line)}
+.layer{display:grid;grid-template-columns:150px minmax(0,1fr) auto;gap:6px 32px;align-items:center;padding:18px 0;border-bottom:1px solid var(--line)}
+.layer[hidden]{display:none}
+.layer h3{font-size:22px;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.layer .when{color:var(--mute);font-size:15px;margin-top:4px}
+.layer summary{font-weight:500;color:var(--mute)}
+.layer details ul{margin:4px 0 14px;padding-left:20px;display:grid;gap:4px}
+.layer details p{margin:8px 0;font-size:14px;color:var(--mute)}
+code{font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere}
+.dl{display:flex;gap:10px}
+.dl a{min-height:44px;display:flex;align-items:center;padding:8px 18px;border:1px solid #cdbcc0;border-radius:10px;font-weight:600;font-size:16px;text-decoration:none}
+.dl a:hover{border-color:var(--ink);background:var(--tint)}
+.more{margin-top:20px;min-height:44px;padding:8px 18px;border:1px solid #cdbcc0;border-radius:10px;background:none;color:inherit;font:600 16px var(--body);cursor:pointer}
+footer{background:var(--secondary);color:#dcc6cb;padding-block:36px;font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center}
+footer .brand{color:#fff;margin-right:auto;font-size:18px}
+footer .brand img{width:30px;height:32px}
+footer :focus-visible{outline-color:#fff}
+
+@media (max-width:900px){
+  .pair,.pair.flip{grid-template-columns:minmax(0,1fr)}.pair.flip>:first-child{order:0}
+}
+@media (max-width:640px){
+  :root{--mouth:73vw;--rb:200px}
+  .sky{min-height:0}.pitch{padding-bottom:215px}.get{flex-direction:column}.btn{justify-content:space-between}
+  .navlinks a:nth-child(-n+2){display:none}
+  .shaft{display:none}.under{background:linear-gradient(var(--soil) 0 86%,var(--paper) 86%)}
+  .shot{width:170%;max-width:none;border-radius:10px}.under .frame{overflow:hidden;margin-right:-20px;padding-bottom:30px}
+  .room{grid-template-columns:minmax(0,1fr) 112px;padding:14px 16px}.room .state{grid-row:2;grid-column:1}.room button{grid-row:1/3;grid-column:2}
+  .two th,.two td{padding:13px 12px;font-size:15px}.two thead th{font-size:15px}
+  .ways,.facts{grid-template-columns:minmax(0,1fr)}
+  .layer{grid-template-columns:minmax(0,1fr) auto}.layer details{grid-column:1/-1;grid-row:2}
+  .dl a{padding:8px 13px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.room{transition:none}}
+</style>
+</head>
+<body>
+<header class="sky">
+  <div class="sun"></div>
+  <svg class="hills" viewBox="0 0 1200 190" preserveAspectRatio="none" aria-hidden="true"><path d="M0 96C150 30 290 40 430 92s250 58 400 6 260-50 370-4v96H0z"/></svg>
+  <nav class="wrap" aria-label="Main">
+    <div class="brand"><img src="rabbit.svg" alt="">Ra-bbit</div>
+    <div class="navlinks"><a href="#features">Features</a><a href="#privacy">Privacy</a><a href="#versions">All versions</a></div>
+  </nav>
+  <div class="wrap pitch">
+    <h1>A separate burrow for every account.</h1>
+    <p class="lead">Ra-bbit is a browser with separate profiles. Each one keeps its own logins, cookies and proxy.</p>
+    <div class="get">
+      <a class="btn" data-os="win" href="https://github.com/heamitgiri/ra-bbit-updates/releases/latest">Download for Windows <span></span></a>
+      <a class="btn" data-os="mac" href="https://github.com/heamitgiri/ra-bbit-updates/releases/latest">Download for Mac <span></span></a>
+    </div>
+    <p class="fine" id="current">For Windows 11 and Mac with Apple Silicon</p>
+  </div>
+  <div class="stage" aria-hidden="true"><div class="back"></div><div class="runner"></div><img class="peek" src="rabbit.svg" alt=""></div>
+</header>
+
+<main>
+<section class="under">
+  <div class="shaft" aria-hidden="true"></div>
+  <div class="mouth" aria-hidden="true"></div>
+  <svg class="lip" viewBox="0 0 1200 30" preserveAspectRatio="none" aria-hidden="true"><path d="M0 18 60 14l50 5 70-9 60 8 90-5 70 6 60-9 80 7 70-6 90 8 60-7 80 5 70-8 60 9 80-6 70 5 80-6v21H0z"/></svg>
+  <div class="wrap">
+    <h2>All your profiles in one window</h2>
+    <p>Start, stop and check every account from one list.</p>
+    <div class="frame"><img class="shot" src="app.webp" width="2360" height="1500" alt="The Ra-bbit window: six profiles in folders, four of them running, each with its own proxy country"></div>
+  </div>
+</section>
+
+<section class="band" id="features"><div class="wrap">
+  <div class="pair">
+    <div class="copy">
+      <h2>If a proxy fails, the profile closes</h2>
+      <p>Ra-bbit never switches that profile to your own connection. Stop a proxy here to see it.</p>
+    </div>
+    <div class="panel">
+      <div class="room"><div><h3>London shop</h3><small>Proxy in the UK</small></div><span class="state">Running</span><button type="button">Stop proxy</button></div>
+      <div class="room"><div><h3>Berlin shop</h3><small>Proxy in Germany</small></div><span class="state">Running</span><button type="button">Stop proxy</button></div>
+      <div class="room"><div><h3>Maple Co</h3><small>Proxy in Canada</small></div><span class="state">Running</span><button type="button">Stop proxy</button></div>
+      <p class="status" role="status">All three profiles are running.</p>
+    </div>
+  </div>
+  <div class="pair flip">
+    <div class="copy">
+      <h2>Each profile is its own browser</h2>
+      <p>Logins, cookies, language and time zone stay separate. Your tabs come back when you start the profile again.</p>
+    </div>
+    <div class="panel"><table class="two">
+      <thead><tr><td></td><th scope="col">London shop</th><th scope="col">Berlin shop</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Signed in as</th><td>uk-shop</td><td>de-shop</td></tr>
+        <tr><th scope="row">Language</th><td>English</td><td>German</td></tr>
+        <tr><th scope="row">Time zone</th><td>London</td><td>Berlin</td></tr>
+        <tr><th scope="row">IP address</th><td>203.0.113.24</td><td>203.0.113.61</td></tr>
+      </tbody></table></div>
+  </div>
+</div></section>
+
+<section class="band safe" id="privacy"><div class="wrap">
+  <h2>Your accounts stay with you</h2>
+  <div class="facts">
+    <div><h3>Saved on your computer</h3><p>Profiles, logins and cookies are not uploaded to us.</p></div>
+    <div><h3>No tracking in the app</h3><p>Ra-bbit has no ads and no analytics.</p></div>
+    <div><h3>Encrypted proxy passwords</h3><p>They are never saved as plain text.</p></div>
+    <div><h3>Verified updates</h3><p>Ra-bbit checks our signature before it installs an update.</p></div>
+  </div>
+</div></section>
+
+<section class="band take" id="download"><div class="wrap">
+  <h2>Download Ra-bbit</h2>
+  <div class="ways">
+    <div><h3>Windows</h3><p class="need">Windows 11, 64-bit</p>
+      <a class="btn solid" data-file="win" href="https://github.com/heamitgiri/ra-bbit-updates/releases/latest">Download for Windows <span></span></a>
+      <ol><li>Open the downloaded file.</li><li>Enter your activation code.</li></ol>
+      <details><summary>Windows shows a warning?</summary><p>The installer is not code-signed yet, so Windows may say it protected your PC. If you downloaded the file from this page, choose <b>More info</b>, then <b>Run anyway</b>.</p></details></div>
+    <div><h3>Mac</h3><p class="need">Apple Silicon (M1 or newer)</p>
+      <a class="btn solid" data-file="mac" href="https://github.com/heamitgiri/ra-bbit-updates/releases/latest">Download for Mac <span></span></a>
+      <ol><li>Drag Ra-bbit to Applications and open it.</li><li>Enter your activation code.</li></ol>
+      <details><summary>The Mac blocks the app?</summary><p>The app is not notarized by Apple yet. If you downloaded it from this page, choose <b>Done</b>, then open <b>System Settings</b>, <b>Privacy &amp; Security</b> and choose <b>Open Anyway</b>.</p></details></div>
+  </div>
+</div></section>
+
+<section class="band" id="versions"><div class="wrap">
+  <h2>All versions</h2>
+  <div id="list" class="list"><p style="padding:20px 0">Loading versions… You can also <a href="https://github.com/heamitgiri/ra-bbit-updates/releases">see them on GitHub</a>.</p></div>
+</div></section>
+</main>
+<footer><div class="wrap"><div class="brand"><img src="rabbit.svg" alt="">Ra-bbit</div><a href="#privacy">Privacy</a><a href="#versions">All versions</a><a href="https://github.com/heamitgiri/ra-bbit-updates/releases">Files on GitHub</a></div></footer>
+
+<script src="lottie.js"></script>
+<script src="rabbit-run.js"></script>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* Stop and reconnect a proxy */
+const rooms = $$(".room"), status = $(".status");
+rooms.forEach((room) => $("button", room).addEventListener("click", (e) => {
+  const cut = room.classList.toggle("dark"), name = $("h3", room).textContent, open = rooms.filter((r) => !r.classList.contains("dark")).length;
+  e.target.textContent = cut ? "Reconnect" : "Stop proxy"; $(".state", room).textContent = cut ? "Closed" : "Running";
+  status.textContent = !open ? "All three are closed. Nothing used your own connection." : cut ? `${name} closed. Nothing used your own connection.` : open === 3 ? "All three profiles are running." : `${name} is running again.`;
+}));
+
+/* The rabbit runs in, jumps into the burrow and looks out */
+async function arrive() {
+  const run = $(".runner"), peek = $(".peek");
+  if (calm || !window.lottie || !run.animate) return;
+  peek.style.visibility = "hidden";
+  const anim = lottie.loadAnimation({ container: run, renderer: "svg", loop: true, autoplay: true, animationData: window.RABBIT_RUN });
+  const w = run.offsetWidth, end = $(".mouth").getBoundingClientRect(), to = end.left + end.width / 2 - w / 2;
+  run.style.visibility = "visible";
+  const ground = w * .14;
+  await run.animate([{ transform: `translate(${-w}px,${ground}px)` }, { transform: `translate(${to - w * .75}px,${ground}px)` }], { duration: Math.min(1900, 700 + to * 1.1), fill: "forwards", easing: "linear" }).finished;
+  await run.animate([{ transform: `translate(${to - w * .75}px,${ground}px) rotate(0deg)`, easing: "cubic-bezier(.2,.7,.5,1)" }, { transform: `translate(${to - w * .2}px,${-w * .38}px) rotate(8deg)`, offset: .45, easing: "cubic-bezier(.5,0,.9,.5)" }, { transform: `translate(${to}px,${w * 1.1}px) rotate(68deg)` }], { duration: 760, fill: "forwards" }).finished;
+  run.style.visibility = "hidden"; anim.destroy();
+  peek.style.visibility = "visible";
+  peek.animate([{ transform: "translateY(90%) rotate(-42deg)" }, { transform: "translateY(-7%) rotate(-45deg)", offset: .7 }, { transform: "rotate(-42deg)" }], { duration: 620, easing: "cubic-bezier(.2,.8,.3,1)" });
+}
+arrive().catch(() => { $(".peek").style.visibility = "visible"; $(".runner").style.visibility = "hidden"; });
+
+/* Versions */
+(async () => {
+  const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
+  const page = "https://github.com/heamitgiri/ra-bbit-updates/releases";
+  const mb = (n) => Math.round(n / 1e6) + " MB", date = (d) => new Date(d).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
+  const file = (r, end) => r.assets.find((a) => a.name.toLowerCase().endsWith(end) && a.browser_download_url.startsWith(page + "/download/"));
+  const os = /Windows/.test(navigator.userAgent) ? "win" : /Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints < 2 ? "mac" : "win";
+  const mine = $(`[data-os="${os}"]`); mine.classList.add("main"); mine.parentNode.prepend(mine);
+  const list = $("#list");
+  try {
+    const res = await fetch("https://api.github.com/repos/heamitgiri/ra-bbit-updates/releases?per_page=100");
+    if (!res.ok) throw new Error(res.status);
+    const num = (r) => r.tag_name.replace(/^v/, "").split(".").map(Number);
+    const all = (await res.json()).filter((r) => !r.draft && !r.prerelease && (file(r, ".exe") || file(r, ".dmg")))
+      .sort((a, b) => { const x = num(a), y = num(b); return y[0] - x[0] || y[1] - x[1] || y[2] - x[2]; });
+    if (!all.length) throw new Error("empty");
+    for (const [key, end] of [["win", ".exe"], ["mac", ".dmg"]]) {
+      const a = file(all[0], end);
+      if (a) for (const b of $$(`[data-os="${key}"],[data-file="${key}"]`)) { b.href = a.browser_download_url; $("span", b).textContent = mb(a.size); }
+    }
+    $("#current").textContent = `Version ${num(all[0]).join(".")} for Windows 11 and Mac with Apple Silicon`;
+    const rows = all.map((r, i) => {
+      const v = num(r).join("."), files = [[file(r, ".exe"), "Windows"], [file(r, ".dmg"), "Mac"]].filter(([a]) => a);
+      const notes = (r.body || "").split(/\r?\n/).filter((l) => /^\s*[-*] /.test(l)).map((l) => l.replace(/^\s*[-*] /, "").replace(/[`*]/g, ""));
+      const info = el("details", {}, el("summary", { textContent: "What changed" }), el("ul", {}, ...notes.map((n) => el("li", { textContent: n }))),
+        ...files.filter(([a]) => a.digest).map(([a, n]) => el("p", {}, `${n} checksum (SHA-256)`, el("br"), el("code", { textContent: a.digest.replace("sha256:", "") }))));
+      const row = el("article", { className: "layer" }, el("div", {}, el("h3", { textContent: v }), el("p", { className: "when", textContent: (i ? "" : "Newest, ") + date(r.published_at) })), info,
+        el("div", { className: "dl" }, ...files.map(([a, n]) => el("a", { href: a.browser_download_url, ariaLabel: `Download version ${v} for ${n}, ${mb(a.size)}`, textContent: n }))));
+      row.hidden = i > 4; return row;
+    });
+    list.replaceChildren(...rows);
+    if (rows.length > 5) { const b = el("button", { type: "button", className: "more", textContent: `Show ${rows.length - 5} older` }); b.onclick = () => { rows.forEach((x) => (x.hidden = false)); b.remove(); }; list.after(b); }
+  } catch {
+    const p = el("p", {}, "The list could not be loaded. ", el("a", { href: page, textContent: "See all versions on GitHub" }), "."); p.style.padding = "20px 0"; list.replaceChildren(p);
+  }
+})();
+</script>
+</body>
+</html>
