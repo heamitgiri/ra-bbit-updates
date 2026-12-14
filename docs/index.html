@@ -287,11 +287,14 @@ arrive().catch(() => { $(".peek").style.visibility = "visible"; $(".runner").sty
     const all = (await res.json()).filter((r) => !r.draft && !r.prerelease && (file(r, ".exe") || file(r, ".dmg")))
       .sort((a, b) => { const x = num(a), y = num(b); return y[0] - x[0] || y[1] - x[1] || y[2] - x[2]; });
     if (!all.length) throw new Error("empty");
+    // The newest version with a file for that system: a version can be out for one system only.
+    const newest = (end) => all.find((r) => file(r, end));
     for (const [key, end] of [["win", ".exe"], ["mac", ".dmg"]]) {
-      const a = file(all[0], end);
+      const a = newest(end) && file(newest(end), end);
       if (a) for (const b of $$(`[data-os="${key}"],[data-file="${key}"]`)) { b.href = a.browser_download_url; $("span", b).textContent = mb(a.size); }
     }
-    $("#current").textContent = `Version ${num(all[0]).join(".")} for Windows 11 and Mac with Apple Silicon`;
+    const [win, mac] = [".exe", ".dmg"].map((end) => newest(end) && num(newest(end)).join("."));
+    $("#current").textContent = win === mac || !win || !mac ? `Version ${num(all[0]).join(".")} for Windows 11 and Mac with Apple Silicon` : `Version ${win} for Windows 11 and ${mac} for Mac with Apple Silicon`;
     const rows = all.map((r, i) => {
       const v = num(r).join("."), files = [[file(r, ".exe"), "Windows"], [file(r, ".dmg"), "Mac"]].filter(([a]) => a);
       const notes = (r.body || "").split(/\r?\n/).filter((l) => /^\s*[-*] /.test(l)).map((l) => l.replace(/^\s*[-*] /, "").replace(/[`*]/g, ""));
