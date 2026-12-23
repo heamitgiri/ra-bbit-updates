@@ -269,10 +269,23 @@ nav a.brand{display:flex;padding:0;background:none;text-decoration:none;color:#f
 @media (max-width:760px){.four{grid-template-columns:minmax(0,1fr);gap:46px;margin-top:40px}.four .plan{z-index:1}.four .plan:last-child{order:-1}.home.plan .den{display:none}.four .plan:last-child .den{display:block}.home.plan h2{margin-top:0}.four .plan:last-child h2{margin-top:20px}.hours li{grid-template-columns:minmax(0,1fr);gap:12px;padding-block:28px}.hours li+li::before{left:auto;right:8px;top:-8px}.hours .mini,.memo,.tabz{margin-top:6px}.sheet th,.sheet td{padding:14px 12px}.sheet table{font-size:15px}.sheet thead th{font-size:17px}.sheet th[scope=row]{width:42%}}
 @media (min-width:761px) and (max-width:1000px){.hours li{grid-template-columns:90px minmax(0,1fr) minmax(0,320px)}.hours time{font-size:27px}.plan .btn{padding-inline:10px;font-size:16px}.home.plan .need{font-size:15px}}
 </style>
+<style>
+.more{display:none}
+@media (max-width:760px){
+.more{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border:1px solid #57463b;border-radius:10px;background:none;color:#fff;font:inherit;font-size:16px;cursor:pointer}
+nav .keep{min-height:44px;display:inline-flex;align-items:center;order:1;padding-inline:14px}nav .more{order:2;margin:0 0 0 4px}nav a.brand{min-height:44px}
+nav.open{flex-wrap:wrap;max-height:calc(100dvh - 28px);overflow-y:auto}
+nav.open a:not(.keep):not(.brand){display:flex;align-items:center;order:3;flex:1 0 100%;min-height:50px;padding:10px 6px;border-top:1px solid #3a2e27;border-radius:0;font-size:18px;color:#fff}
+footer .wrap{gap:4px 24px}footer .brand{flex:1 0 100%;margin-bottom:6px}footer a{display:inline-flex;align-items:center;min-height:44px}
+.chip>*{translate:-26px 0}.chip .tail{translate:0 0}
+.many .hold{min-height:68px;padding:8px 24px;font-size:22px;border-radius:16px;margin-left:calc(50vw/var(--k) - 142px)}
+}
+@media (max-width:350px){.chip>*{translate:-40px 0}nav{padding-left:10px}nav .brand{gap:7px;font-size:16px}nav .keep,.more{padding-inline:10px;font-size:15px}}
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="deep" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#8f3300"/><stop offset=".5" stop-color="#f57412"/><stop offset="1" stop-color="#ffc583"/></linearGradient><clipPath id="hole"><path d="M-2000-900H4000V332H1090A190 44 0 0 1 710 332H-2000z"/></clipPath><radialGradient id="lamp"><stop stop-color="#ff8a2b" stop-opacity=".6"/><stop offset=".45" stop-color="#f0650a" stop-opacity=".19"/><stop offset="1" stop-color="#f0650a" stop-opacity="0"/></radialGradient></defs></svg>
-<nav aria-label="Main"><a class="brand" href="index.html"><img src="logo.png" alt="">Ra-bbit</a><a href="index.html#how">How it works</a><a href="index.html#features">Features</a><a href="index.html#faq">Questions</a><a href="price.html" aria-current="page">Price</a><a href="versions.html">Versions</a><a class="keep" href="index.html#download">Start free</a></nav>
+<nav aria-label="Main"><a class="brand" href="index.html"><img src="logo.png" alt="">Ra-bbit</a><a href="index.html#how">How it works</a><a href="index.html#features">Features</a><a href="index.html#faq">Questions</a><a href="price.html" aria-current="page">Price</a><a href="versions.html">Versions</a><a class="keep" href="index.html#download">Start free</a><button type="button" class="more" aria-expanded="false">Menu</button></nav>
 <main>
 <section class="band out buy"><div class="wrap"><h1>Five burrows are free. <span>A plan opens the whole field.</span></h1><p class="lead">Every plan gives you as many profiles as you like on one computer.</p>
 <div class="seg" role="group" aria-label="Currency"><button type="button" data-cur="inr" aria-pressed="true">₹ Rupees</button><button type="button" data-cur="usd" aria-pressed="false">$ Dollars</button></div>

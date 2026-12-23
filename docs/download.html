@@ -248,9 +248,22 @@ nav a.brand{display:flex;padding:0;background:none;text-decoration:none;color:#f
 .layer:first-child .when{color:var(--orange)}.layer:first-child .dl a{background:#fff;border-color:#fff;color:#1b0f07}@media (max-width:760px){.vhead{padding-top:130px}}
 .got{position:fixed;z-index:40;left:50%;bottom:24px;width:max-content;max-width:calc(100% - 32px);padding:14px 22px;border-radius:14px;background:#fff;color:#1b0f07;font-weight:600;font-size:16px;line-height:1.4;box-shadow:0 0 0 1px #1b0f0722,0 18px 44px -12px #000a;translate:-50% 0;opacity:0;visibility:hidden;transform:translateY(16px);transition:opacity .2s,transform .25s cubic-bezier(.2,.8,.3,1),visibility 0s .25s}.got.on{opacity:1;visibility:visible;transform:none;transition-delay:0s}
 .vhead{min-height:78vh}.again{margin-top:28px}.first{margin-top:56px;max-width:560px}.first h2{font-size:24px;letter-spacing:-.02em}.first p,.first ol,.first li{color:var(--mute);line-height:1.6}.first p{margin-top:12px}</style>
+<style>
+.more{display:none}
+@media (max-width:760px){
+.more{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border:1px solid #57463b;border-radius:10px;background:none;color:#fff;font:inherit;font-size:16px;cursor:pointer}
+nav .keep{min-height:44px;display:inline-flex;align-items:center;order:1;padding-inline:14px}nav .more{order:2;margin:0 0 0 4px}nav a.brand{min-height:44px}
+nav.open{flex-wrap:wrap;max-height:calc(100dvh - 28px);overflow-y:auto}
+nav.open a:not(.keep):not(.brand){display:flex;align-items:center;order:3;flex:1 0 100%;min-height:50px;padding:10px 6px;border-top:1px solid #3a2e27;border-radius:0;font-size:18px;color:#fff}
+footer .wrap{gap:4px 24px}footer .brand{flex:1 0 100%;margin-bottom:6px}footer a{display:inline-flex;align-items:center;min-height:44px}
+.chip>*{translate:-26px 0}.chip .tail{translate:0 0}
+.many .hold{min-height:68px;padding:8px 24px;font-size:22px;border-radius:16px;margin-left:calc(50vw/var(--k) - 142px)}
+}
+@media (max-width:350px){.chip>*{translate:-40px 0}nav{padding-left:10px}nav .brand{gap:7px;font-size:16px}nav .keep,.more{padding-inline:10px;font-size:15px}}
+</style>
 </head>
 <body>
-<nav aria-label="Main"><a class="brand" href="index.html"><img src="logo.png" alt="">Ra-bbit</a><a href="index.html#how">How it works</a><a href="index.html#features">Features</a><a href="index.html#faq">Questions</a><a href="price.html">Price</a><a href="versions.html">Versions</a><a class="keep" href="index.html#download">Start free</a></nav>
+<nav aria-label="Main"><a class="brand" href="index.html"><img src="logo.png" alt="">Ra-bbit</a><a href="index.html#how">How it works</a><a href="index.html#features">Features</a><a href="index.html#faq">Questions</a><a href="price.html">Price</a><a href="versions.html">Versions</a><a class="keep" href="index.html#download">Start free</a><button type="button" class="more" aria-expanded="false">Menu</button></nav>
 <main>
 <header class="band vhead"><div class="wrap"><h1>Your download is starting</h1><p class="lead" id="what">Ra-bbit for Windows and Mac</p>
 <p class="again"><a class="btn main" id="again" href="download.html?os=win">Start it again</a></p>
@@ -263,6 +276,10 @@ const what = Rabbit.pick(location.href), name = Rabbit.names[what.os];
 document.querySelector("#what").textContent = `Ra-bbit ${what.v} for ${name}. Look in your browser’s downloads.`;
 document.querySelector("#again").href = `download.html?os=${what.os}&v=${what.v}`;
 document.querySelectorAll("[data-for]").forEach((d) => { d.hidden = d.dataset.for !== what.os; });
+if (Rabbit.phone) {
+  document.querySelector("h1").textContent = "Open this on your computer"; document.querySelector("#what").textContent = "Ra-bbit runs on Windows 11 and on Macs with Apple Silicon, not on phones.";
+  document.querySelector("#again").textContent = "Send link to computer"; document.querySelectorAll("[data-for]").forEach((d) => { d.hidden = true; });
+}
 addEventListener("load", () => Rabbit.start(what, true));
 </script>
 </body>

@@ -257,9 +257,22 @@ nav a.brand{display:flex;padding:0;background:none;text-decoration:none;color:#f
 @media (max-width:900px){.law>.wrap{grid-template-columns:minmax(0,1fr)}.toc{position:static;display:grid;grid-template-columns:1fr 1fr;gap:0 24px;padding-bottom:34px;border-bottom:1px solid #e6d5c6}.toc div+div{margin-top:0}.toc div{min-width:0}}
 @media (max-width:640px){.lawtop{padding-top:120px}.toc{grid-template-columns:minmax(0,1fr);gap:20px}.toc a{padding:9px 0}.out-list thead{display:none}.out-list tr{display:block;padding:18px 0;border-top:1px solid #e6d5c6}.out-list tbody th,.out-list td,.out-list td:last-child{display:block;width:auto;padding:0;border:0}.out-list td{margin-top:6px}.out-list td:last-child::before{content:"Goes to: ";font-weight:600;color:#1b0f07}}
 </style>
+<style>
+.more{display:none}
+@media (max-width:760px){
+.more{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border:1px solid #57463b;border-radius:10px;background:none;color:#fff;font:inherit;font-size:16px;cursor:pointer}
+nav .keep{min-height:44px;display:inline-flex;align-items:center;order:1;padding-inline:14px}nav .more{order:2;margin:0 0 0 4px}nav a.brand{min-height:44px}
+nav.open{flex-wrap:wrap;max-height:calc(100dvh - 28px);overflow-y:auto}
+nav.open a:not(.keep):not(.brand){display:flex;align-items:center;order:3;flex:1 0 100%;min-height:50px;padding:10px 6px;border-top:1px solid #3a2e27;border-radius:0;font-size:18px;color:#fff}
+footer .wrap{gap:4px 24px}footer .brand{flex:1 0 100%;margin-bottom:6px}footer a{display:inline-flex;align-items:center;min-height:44px}
+.chip>*{translate:-26px 0}.chip .tail{translate:0 0}
+.many .hold{min-height:68px;padding:8px 24px;font-size:22px;border-radius:16px;margin-left:calc(50vw/var(--k) - 142px)}
+}
+@media (max-width:350px){.chip>*{translate:-40px 0}nav{padding-left:10px}nav .brand{gap:7px;font-size:16px}nav .keep,.more{padding-inline:10px;font-size:15px}}
+</style>
 </head>
 <body>
-<nav aria-label="Main"><a class="brand" href="index.html"><img src="logo.png" alt="">Ra-bbit</a><a href="index.html#how">How it works</a><a href="index.html#features">Features</a><a href="index.html#faq">Questions</a><a href="price.html">Price</a><a href="versions.html">Versions</a><a class="keep" href="index.html#download">Start free</a></nav>
+<nav aria-label="Main"><a class="brand" href="index.html"><img src="logo.png" alt="">Ra-bbit</a><a href="index.html#how">How it works</a><a href="index.html#features">Features</a><a href="index.html#faq">Questions</a><a href="price.html">Price</a><a href="versions.html">Versions</a><a class="keep" href="index.html#download">Start free</a><button type="button" class="more" aria-expanded="false">Menu</button></nav>
 <main>
 <header class="band lawtop"><div class="wrap"><h1>Privacy and disclaimer</h1><p class="lead">Your profiles and logins stay on your computer. This page lists what Ra&#8209;bbit does send, and what it cannot promise.</p><p class="when">Last updated 23 December 2026</p></div></header>
 <div class="day"><section class="band law"><div class="wrap">
@@ -272,5 +285,6 @@ nav a.brand{display:flex;padding:0;background:none;text-decoration:none;color:#f
 </div></section><svg class="dusk" viewBox="0 0 1800 150" preserveAspectRatio="none" aria-hidden="true"><path d="M0 92C420 8 760 26 1080 62S1560 104 1800 44V151H0z" fill="#0d0a09"/></svg></div>
 </main>
 <footer><div class="wrap"><div class="brand"><img src="logo.png" alt="">Ra-bbit</div><a href="price.html">Price</a><a href="privacy.html" aria-current="page">Privacy and disclaimer</a><a href="versions.html">All versions</a></div></footer>
+<script src="downloads.js"></script>
 </body>
 </html>
