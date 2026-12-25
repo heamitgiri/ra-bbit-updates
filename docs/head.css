@@ -1,0 +1,39 @@
+/* The header, the same on every page. On top of a page it has no box; scrolling turns it into a small glass pill. */
+nav[aria-label=Main]{--ring:#ffffff30;top:14px;width:min(1120px,calc(100% - 28px));min-height:60px;gap:6px;padding:8px 8px 8px 12px;border:0;border-radius:30px;background:none;color:#fff;transition:width .5s cubic-bezier(.3,.8,.2,1),color .3s}
+nav[aria-label=Main]::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:#2b1d15d9;box-shadow:inset 0 0 0 1px #ffffff1c,0 14px 34px -14px #000a;-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5);opacity:0;transition:opacity .35s,background-color .35s,box-shadow .35s}
+nav.float::before{opacity:1!important}nav.float{width:min(880px,calc(100% - 28px))}nav.float.small{width:284px}
+nav.light{--ring:#1b0f0726;color:#1b0f07}nav.light::before{background:#fff9f3e0;box-shadow:inset 0 0 0 1px #1b0f0714,0 14px 34px -16px #7a3a0a8c}
+
+nav .brand{position:relative;flex:none;gap:10px;margin:0 auto 0 0;padding:0;color:inherit;font-size:18px;background:none!important}nav .brand img{width:30px;height:30px;border-radius:9px;margin:7px;transition:scale .4s}
+nav .brand::before{content:"";position:absolute;left:0;top:50%;width:44px;height:44px;translate:0 -50%;border-radius:50%;background:conic-gradient(#ff7d1f calc(var(--read,0)*1turn),var(--ring) 0);-webkit-mask:radial-gradient(circle,#0000 19px,#000 19.6px);mask:radial-gradient(circle,#0000 19px,#000 19.6px);opacity:0;transition:opacity .35s}
+nav.float .brand::before{opacity:1}nav.float .brand img{scale:.84}
+nav .nm{white-space:nowrap;overflow:hidden;}
+nav .links{display:flex;justify-content:flex-end;gap:2px;max-width:560px;overflow:hidden;transition:max-width .5s cubic-bezier(.3,.8,.2,1),opacity .25s}nav.small .links{max-width:0;opacity:0;pointer-events:none}
+nav .links a{padding:10px 14px;border-radius:22px;color:inherit;white-space:nowrap;opacity:.82}nav .links a:hover{opacity:1;color:inherit;background:var(--ring)}nav .links a[aria-current]{opacity:1;font-weight:600}
+nav .links a:focus-visible{outline-offset:-3px}
+
+/* one kind of button: round, orange for the first choice, quiet for the second */
+nav .keep{display:flex;align-items:center;min-height:44px;margin-left:6px;padding:0 20px;border-radius:22px;background:none;color:inherit;font-weight:600;white-space:nowrap;box-shadow:inset 0 0 0 1.500px #ffffff59;transition:background-color .3s,color .3s,box-shadow .3s}
+nav .keep:hover{background:#ffffff1f;color:#fff}nav.float .keep{background:#ff7d1f;color:#1b0f07;box-shadow:none}nav.float .keep:hover{background:#ff9548;color:#1b0f07}
+nav .more{position:relative;flex:none;width:44px;height:44px;min-height:0;margin:0;padding:0;border:0;border-radius:50%;background:var(--ring);color:inherit}
+nav .more::before,nav .more::after{content:"";position:absolute;left:13px;width:18px;height:2px;border-radius:1px;background:currentColor;transition:translate .25s,rotate .25s}nav .more::before{top:17px}nav .more::after{top:25px}
+nav.open .more::before{translate:0 4px;rotate:45deg}nav.open .more::after{translate:0 -4px;rotate:-45deg}
+.btn,.home .btn{border-radius:30px}.get .btn{min-height:58px;justify-content:center;padding-inline:28px}
+.btn.main{background:#ff7d1f;border-color:#ff7d1f;color:#1b0f07}.btn.main:hover{background:#ff9548;border-color:#ff9548}.btn.main span{opacity:.85}
+.get .btn:not(.main){background:#ffffff14;border-color:transparent}.get .btn:not(.main):hover{background:#ffffff26}
+
+/* Phones: going down only a small pill is left; a tap anywhere on it opens the menu. */
+@media (max-width:760px){
+nav[aria-label=Main]{top:12px;min-height:56px;padding:6px 6px 6px 8px;gap:4px;border-radius:28px;transition:width .45s cubic-bezier(.3,.8,.2,1),min-height .3s,color .3s}
+nav.float{width:calc(100% - 28px)}nav.float.small{width:176px;min-height:48px;padding:2px 4px}
+nav .links{display:none}
+nav .nm{margin-right:auto}nav .brand{flex:1}nav.small .brand{gap:6px}
+nav:not(.float) .keep,nav.small .keep,nav.open .keep{display:none}nav.float .keep{animation:keep .35s}nav .keep{min-height:40px;margin:0;padding-inline:17px;font-size:16px}
+nav .more{background:none}nav.small .more{position:absolute;inset:0;width:100%;height:100%;border-radius:inherit}nav.small .more::before,nav.small .more::after{left:auto;right:18px}nav.small .more::before{top:19px}nav.small .more::after{top:27px}
+nav.open{width:calc(100% - 28px);flex-wrap:wrap;border-radius:28px;overflow:visible}nav.open::before{opacity:1!important;background:#2b1d15fa}nav.open.light::before{background:#fff9f3fa}
+nav.open .links{display:flex;flex-direction:column;order:3;flex:1 0 100%;max-width:none;opacity:1;pointer-events:auto;gap:0;padding:10px 4px 6px;animation:keep .3s}
+nav.open .links a:not(.keep):not(.brand){display:flex;align-items:center;flex:none;min-height:54px;padding:0 12px;border:0;border-radius:16px;font-size:22px;font-weight:600;letter-spacing:-.01em;color:inherit;opacity:1}
+nav.open .keep{display:flex;order:4;flex:1 0 100%;justify-content:center;min-height:54px;margin:4px 2px 2px;border-radius:27px;background:#ff7d1f;color:#1b0f07;box-shadow:none;font-size:18px}
+}
+@keyframes keep{from{opacity:0;scale:.9}}
+@media (prefers-reduced-motion:reduce){nav .keep{animation:none!important}}

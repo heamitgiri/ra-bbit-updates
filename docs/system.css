@@ -1,0 +1,97 @@
+/* One system for every page. Loaded last.
+   Colours: orange #ff7d1f (buttons), orange text #b34700, text #1b0f07, night #150c07, dark card #2b1d15, day #fff9f3, second #ffeedd,
+   small text #66564a on light and #b9aea6 on dark, good #1b7540.
+   Sizes: 14 16 18 22, then h3, h2, h1. Weights: 400, 500 (prices), 600. Corners: 8, 12, 24, and round buttons. */
+:root{--night:#150c07;--soil:#150c07;--orange:#ff7d1f;--deep:#ff7d1f;--body:18px;--h1:clamp(40px,5vw,64px);--h2:clamp(30px,3.600vw,44px);--h3:30px}
+h1,h2,h3,h4,b,strong{font-weight:600}
+h1{font-size:var(--h1)}h2{font-size:var(--h2)}
+.day{--orange:#b34700}.day .sub,.day p{overflow-wrap:break-word}
+.sub,.lead{font-size:18px}
+@media (max-width:760px){:root{--body:16px;--h3:22px}.sub,.lead{font-size:16px}}
+
+/* buttons: round everywhere; orange for the first choice, quiet for the rest */
+.btn,.home .btn,.plan .btn,.cave>button,.again,.rest,.hold,.ask1,.allow button,.make{border-radius:30px}
+.seg,.buy .seg{border-radius:30px}.seg button,.buy .seg button{border-radius:26px}
+.tabs{border-radius:32px}.tabs button{border-radius:26px}
+.home.on .btn,.home .btn:hover{background:#ff7d1f;border-color:#ff7d1f;color:#1b0f07}.home .btn:hover{background:#ff9548;border-color:#ff9548}
+.btn b{font-weight:600}.btn span:empty{display:none}
+a.btn[aria-disabled=true],.home.on a.btn[aria-disabled=true]{background:none;border-color:#6a4b38;color:#b9aea6;cursor:default;pointer-events:none}
+.fine a,.have a,.honest a,.faqs a,.soon a{text-underline-offset:4px}
+.soon{position:relative;padding-bottom:64px;color:#b9aea6}
+#download .homes{padding-bottom:0}
+
+/* the logo stands on the same edge as the text */
+nav[aria-label=Main]:not(.float):not(.open){padding-inline:0}nav[aria-label=Main]:not(.float):not(.open) .brand img{margin-left:0}
+@media (max-width:760px){nav[aria-label=Main]:not(.float):not(.open){padding-left:6px}}
+
+/* the app, right after the first screen */
+.hub.hall{padding-block:clamp(56px,7vw,100px) clamp(30px,4vw,60px)}
+.hub .window{background:#2b1d15}
+.kinds{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:28px 0 0;padding:0}
+.kinds li{display:flex;align-items:center;gap:10px;min-height:44px;padding:6px 18px 6px 12px;border-radius:24px;background:#2b1d15;font-size:16px;font-weight:600}.kinds svg{width:24px;height:24px;flex:none}
+@media (max-width:760px){
+.kinds{gap:8px}.kinds li{padding:6px 14px 6px 10px;gap:8px;font-size:14px}.kinds svg{width:20px;height:20px}
+/* on a phone the list itself is shown, large enough to read */
+.hub .frame{margin-inline:0;padding-bottom:20px}.hub .window{width:100%;aspect-ratio:680/931;border-radius:12px}
+.hub .window img{inset:auto;left:-70.600%;top:-35%;width:347%;height:auto;max-width:none}
+}
+
+/* four steps: less to scroll */
+.life::after{height:150vh}
+@media (max-width:760px){.life::after{height:180vh}}
+.life[data-s="1"],.life[data-s="2"],.life[data-s="3"]{--sky:#ffeedd}
+
+/* the proof: six, not eight */
+.grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid>div:nth-of-type(n){border-radius:0}.grid>div:nth-of-type(1){border-radius:24px 0 0 0}.grid>div:nth-of-type(3){border-radius:0 24px 0 0}.grid>div:nth-of-type(4){border-radius:0 0 0 24px}.grid>div:nth-of-type(6){border-radius:0 0 24px 0}.grid{border-radius:24px}
+@media (max-width:1100px) and (min-width:761px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.grid>div:nth-of-type(n){border-radius:0}.grid>div:nth-of-type(1){border-radius:24px 0 0 0}.grid>div:nth-of-type(2){border-radius:0 24px 0 0}.grid>div:nth-of-type(5){border-radius:0 0 0 24px}.grid>div:nth-of-type(6){border-radius:0 0 24px 0}}
+@media (max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}.grid>div:nth-of-type(n){border-radius:0}.grid>div:nth-of-type(1){border-radius:24px 24px 0 0}.grid>div:nth-of-type(6){border-radius:0 0 24px 24px}}
+
+/* after the download */
+.then{position:relative;margin-top:72px;font-size:var(--h3)}
+.begin{position:relative;scroll-margin-top:120px;list-style:none;counter-reset:b;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:24px 0 0;padding:0;text-align:left}
+.begin li{counter-increment:b;padding:24px;border-radius:24px;background:#2b1d15}.begin b{display:block;font-size:18px;font-weight:600;line-height:1.3}.begin b::before{content:counter(b) ". ";color:#ff7d1f}.begin span{display:block;margin-top:8px;font-size:16px;line-height:1.5;color:#b9aea6}
+.out .have{margin-top:32px}
+@media (max-width:760px){.begin{grid-template-columns:minmax(0,1fr);gap:10px}.begin li{padding:20px}.then{margin-top:52px}}
+
+/* price: free first on a phone too */
+@media (max-width:760px){.four .plan:last-child{order:0}.four .plan:last-child .den{display:none}.four .plan:first-child .den{display:block}.four .plan:last-child h2{margin-top:0}.four .plan:first-child h2{margin-top:20px}}
+.plan h2{font-size:18px}
+.day .yes::before{color:#1b7540}
+
+/* download page */
+.first{max-width:680px;margin-top:40px}.first details{padding:4px 24px;border-radius:24px;background:#2b1d15}.first summary{padding:16px 0;font-size:18px}.first p{padding-bottom:20px;color:#b9aea6;font-size:16px;line-height:1.55}.first b{color:#fff;font-weight:600}
+.vhead h2.then{font-size:var(--h3)}
+
+/* What's new: a trail with one burrow for every version */
+.newtop{padding-bottom:clamp(48px,6vw,80px)}.newtop .get{justify-content:flex-start;margin-top:28px}.newtop .fine{margin-top:20px;font-size:16px}.newtop .fine b{color:#fff;font-weight:600}
+.trailband{padding-top:clamp(48px,6vw,80px)!important;padding-bottom:210px!important}
+.pickc{display:flex;flex-wrap:wrap;gap:8px}.pickc button{min-height:44px;padding:8px 18px;border:0;border-radius:24px;background:#ffeedd;color:#1b0f07;font-size:16px;font-weight:600}.pickc button:hover{background:#ffe0c4}.pickc button[aria-pressed=true]{background:#1b0f07;color:#fff}
+.trail{position:relative;margin-top:40px;padding-left:112px}
+.rail{position:absolute;left:0;top:0;bottom:0;width:76px}.rail::before,.done{content:"";position:absolute;left:36px;top:34px;bottom:60px;width:4px;border-radius:2px;background:#eadccf}.done{top:0;bottom:auto;clip-path:inset(34px 0 0);background:#ff7d1f}
+.rail img{position:absolute;z-index:3;left:-2px;top:-46px;width:80px;will-change:transform;filter:drop-shadow(0 6px 8px #7a3a0a55)}
+.stops{list-style:none;margin:0;padding:0;display:grid;gap:20px}
+.stop{position:relative}.stop[hidden]{display:none}.burr{position:absolute;z-index:1;left:-102px;top:22px;width:56px;height:26px;border-radius:50%;background:#150c07;box-shadow:0 0 0 6px #eadccf;transition:box-shadow .4s}.stop.lit .burr{box-shadow:0 0 0 6px #ff7d1f}
+.stop article{padding:clamp(22px,3vw,34px);border-radius:24px;background:#fff;box-shadow:0 0 0 1px #eadccf}
+.vno{display:flex;align-items:baseline;gap:12px;font-size:16px;color:#66564a}.vno b{font-weight:600;color:#b34700;font-variant-numeric:tabular-nums}
+.stop h3{margin-top:6px;font-size:var(--h3)}.why{margin-top:6px;color:#66564a}
+.stop ul{list-style:none;margin:18px 0 0;padding:0}.stop ul li{display:grid;grid-template-columns:150px minmax(0,1fr);gap:4px 20px;padding:11px 0;border-top:1px solid #eadccf;font-size:16px;line-height:1.5}.stop ul li[hidden]{display:none}.stop ul li span{color:#66564a;font-size:14px;line-height:24px}.stop ul li:not(:has(span)){display:block}
+.sums{max-width:920px;margin-top:32px;padding-left:112px;font-size:16px;color:#66564a}.sums summary{padding:12px 0;color:#1b0f07}.sums p{margin-top:8px}.sums code{color:#1b0f07}
+@media (max-width:760px){
+.newtop .get{align-items:stretch}.trail{padding-left:46px;margin-top:28px}.rail{width:36px}.rail::before,.done{left:14px}.rail img{width:46px;left:-7px;top:-26px}
+.burr{left:-44px;top:26px;width:28px;height:14px;box-shadow:0 0 0 4px #eadccf}.stop.lit .burr{box-shadow:0 0 0 4px #ff7d1f}
+.stop ul li{grid-template-columns:minmax(0,1fr)}.sums{padding-left:0}.pickc button{padding-inline:14px;font-size:14px}.trailband{padding-bottom:130px!important}}
+
+/* the name is a link on the other pages: same colour as the header it stands on */
+nav[aria-label=Main] a.brand{display:flex;text-decoration:none;color:inherit}
+
+/* light parts take turns, and the first one has the colour of the curve above it */
+.day .need,.day #features{background:none}.day #footprint{background:#ffeedd}.day #footprint .seg{background:#fff}.day .need .tabs{background:#ffeedd}.day .need .tabs button:not([aria-selected=true]):hover{background:#ffe0c4}
+.day #features .does button:hover{background:#ffeedd}.day #features .does button[aria-pressed=true]{background:#ffeedd}
+@media (max-width:760px){.day #features .does{background:#ffeedd}.day #features .does button[aria-pressed=true]{background:#1b0f07}
+.home .btn{background:#2b1d15;border-color:#6a4b38;color:#fff}.home.on .btn{background:#ff7d1f;border-color:#ff7d1f;color:#1b0f07}}
+
+/* less empty space between the parts */
+.day .band{padding-block:clamp(56px,6.500vw,92px)}.hub.hall{padding-top:20px}.under{padding-bottom:20px}.rooms{padding-bottom:40px}
+.day .band.ask{padding-bottom:clamp(120px,13vw,200px)}
+.again .btn{justify-content:center}
